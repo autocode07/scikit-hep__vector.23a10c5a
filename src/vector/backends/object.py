@@ -1118,7 +1118,8 @@ class VectorObject3D(VectorObject, Spatial, Vector3D):
 
     @property
     def x(self) -> float:
-        return super().x
+        """TODO: Implement this function"""
+        pass
 
     @x.setter
     def x(self, x: float) -> None:
