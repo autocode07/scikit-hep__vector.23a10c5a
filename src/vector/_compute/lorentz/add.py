@@ -44,21 +44,7 @@ def make_conversion(
     ]
 
     if azimuthal1 is AzimuthalXY:
-        if longitudinal1 is LongitudinalZ:
-            if temporal1 is TemporalT:
-                to_t1 = t.xy_z_t
-            elif temporal1 is TemporalTau:
-                to_t1 = t.xy_z_tau
-        elif longitudinal1 is LongitudinalTheta:
-            if temporal1 is TemporalT:
-                to_t1 = t.xy_theta_t
-            elif temporal1 is TemporalTau:
-                to_t1 = t.xy_theta_tau
-        elif longitudinal1 is LongitudinalEta:
-            if temporal1 is TemporalT:
-                to_t1 = t.xy_eta_t
-            elif temporal1 is TemporalTau:
-                to_t1 = t.xy_eta_tau
+        pass
     elif azimuthal1 is AzimuthalRhoPhi:
         if longitudinal1 is LongitudinalZ:
             if temporal1 is TemporalT:
@@ -70,11 +56,6 @@ def make_conversion(
                 to_t1 = t.rhophi_theta_t
             elif temporal1 is TemporalTau:
                 to_t1 = t.rhophi_theta_tau
-        elif longitudinal1 is LongitudinalEta:
-            if temporal1 is TemporalT:
-                to_t1 = t.rhophi_eta_t
-            elif temporal1 is TemporalTau:
-                to_t1 = t.rhophi_eta_tau
 
     if azimuthal2 is AzimuthalXY:
         if longitudinal2 is LongitudinalZ:
@@ -85,13 +66,8 @@ def make_conversion(
         elif longitudinal2 is LongitudinalTheta:
             if temporal2 is TemporalT:
                 to_t2 = t.xy_theta_t
-            elif temporal2 is TemporalTau:
-                to_t2 = t.xy_theta_tau
         elif longitudinal2 is LongitudinalEta:
-            if temporal2 is TemporalT:
-                to_t2 = t.xy_eta_t
-            elif temporal2 is TemporalTau:
-                to_t2 = t.xy_eta_tau
+            pass
     elif azimuthal2 is AzimuthalRhoPhi:
         if longitudinal2 is LongitudinalZ:
             if temporal2 is TemporalT:
@@ -103,11 +79,6 @@ def make_conversion(
                 to_t2 = t.rhophi_theta_t
             elif temporal2 is TemporalTau:
                 to_t2 = t.rhophi_theta_tau
-        elif longitudinal2 is LongitudinalEta:
-            if temporal2 is TemporalT:
-                to_t2 = t.rhophi_eta_t
-            elif temporal2 is TemporalTau:
-                to_t2 = t.rhophi_eta_tau
 
     if temporal1 is TemporalT or temporal2 is TemporalT:
 
@@ -126,20 +97,6 @@ def make_conversion(
         ] = (f, azimuthal, longitudinal, TemporalT)
 
     else:
-        if azimuthal is AzimuthalXY:
-            if longitudinal is LongitudinalZ:
-                to_tau = tau.xy_z_t
-            elif longitudinal is LongitudinalTheta:
-                to_tau = tau.xy_theta_t
-            elif longitudinal is LongitudinalEta:
-                to_tau = tau.xy_eta_t
-        elif azimuthal is AzimuthalRhoPhi:
-            if longitudinal is LongitudinalZ:
-                to_tau = tau.rhophi_z_t
-            elif longitudinal is LongitudinalTheta:
-                to_tau = tau.rhophi_theta_t
-            elif longitudinal is LongitudinalEta:
-                to_tau = tau.rhophi_eta_t
 
         def f(
             lib, coord11, coord12, coord13, coord14, coord21, coord22, coord23, coord24
@@ -163,7 +120,7 @@ def make_conversion(
             azimuthal,
             longitudinal,
             TemporalTau,
-        )  # type: ignore[assignment]
+        )
 
 
 for azimuthal1 in (AzimuthalXY, AzimuthalRhoPhi):
